@@ -2,6 +2,7 @@
 
 # Resolution
 
+1. Check the [Ex Libris status page](https://status.exlibrisgroup.com/system_status). We are on Alma NA05.
 1. Check
    [Honeybadger](https://app.honeybadger.io/projects/54399/faults?q=-is%3Aresolved+-is%3Aignored&sort=last_seen_desc)
    for recent errors.
