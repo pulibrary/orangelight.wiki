@@ -11,9 +11,21 @@
    3. No Errors: See [Web Infrastructure Debugging](#web-infrastructure-debugging)
 1. [Viewing the Load Balancer](https://github.com/pulibrary/bibdata/wiki/Trouble-Shooting-Bibdata#viewing-the-load-balancer) can help to diagnose issues
 
+## Checking passenger status
+
+1. SSH into one of the catalog boxes as `pulsys`
+1. `sudo passenger-status`
+1. Check the number of requests in the queue.
+    1. In a DOS scenario, the number of requests will be at the maximum, 100.
+    1. You can see the specific requests in the queue with `sudo passenger-status --show=requests`
+    1. You can clear the queue with `sudo systemctl restart nginx`, but they will likely fill up again.
+    1. To diagnose which requests are filling up the queue, check Datadog:
+        1. The logs page can tell you if a single IP address is responsible for all the long-running requests.
+        1. The APM page can show you which long-running requests are causing the holdup.
+
 ## Solr Debugging
 
-  This is the  same as the solr debugging found on the [Bibdata Trouble Shooting page](https://github.com/pulibrary/bibdata/wiki/Trouble-Shooting-Bibdata#solr-debugging)
+  This is the  same as the solr debugging found on the [Bibdata Troubleshooting page](https://github.com/pulibrary/bibdata/wiki/Trouble-Shooting-Bibdata#solr-debugging)
 
 ## Postgres Debugging
 
